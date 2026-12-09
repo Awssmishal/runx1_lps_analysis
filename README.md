@@ -17,15 +17,22 @@ I tested the analysis in CoCalc with R 4.5.2, DESeq2 1.50.2, and tidyverse 2.0.0
 
 ## How to run
 
-Open a CoCalc terminal in the cloned repository folder and run:
+From a CoCalc terminal, clone the repository into your home folder and run the analysis:
 
 ```bash
+cd ~
+git clone https://github.com/Awssmishal/runx1_lps_analysis.git
+cd runx1_lps_analysis
 Rscript run_analysis.R
 ```
 
+If you already cloned the repository, open that folder and run `Rscript run_analysis.R`. The script writes its output to `results/` inside that folder.
+
 ## Outputs
 
-1. `results/Figure1.png` is the **display item of merit**. It shows DESeq2 normalized counts for *Tlr4*, *Tnf*, and *Il1b* for each sample by genotype and treatment.
-2. `results/DESeq2_vehicle.csv` reports the Runx1 knockout versus control comparison under vehicle.
-3. `results/DESeq2_interaction.csv` reports whether the LPS fold response differs between genotypes.
-4. `results/session_info.txt` records the R and package versions used for the run.
+If you used the clone command above, the output files will appear in `~/runx1_lps_analysis/results/`. If you gave your clone a different name, look for `results/` inside that folder.
+
+1. `Figure1.png` is the **display item of merit**. It shows DESeq2 normalized counts for *Tlr4*, *Tnf*, and *Il1b* for each sample, grouped by genotype and treatment.
+2. `DESeq2_vehicle.csv` reports the Runx1 knockout versus control comparison under vehicle.
+3. `DESeq2_interaction.csv` reports whether the fold response to LPS differs between genotypes.
+4. `session_info.txt` records the R and package versions used for the analysis.
